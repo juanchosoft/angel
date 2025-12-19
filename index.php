@@ -102,6 +102,19 @@ include './include/head.php';
               </div>
             </div>        
             <div class="row">
+                  <!-- Canción 2 -->
+              <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="release-card">
+                  <a href="https://open.spotify.com/track/6Y4m2IUFoez8rROvaMlBt6?si=0DcmrG_XQr-xss1ecm_s7w" target="_blank" class="d-block">
+                    <img src="images/tu_y_yo.jpg" alt="Tu y Yo - Angel El Fyah" class="img-fluid">
+                  </a>
+                  <div class="p-4">
+                    <h3 class="h5 text-white">Tú y Yo</h3>
+                    <p class="text-muted">2025</p>
+                    <a href="https://open.spotify.com/track/6Y4m2IUFoez8rROvaMlBt6?si=0DcmrG_XQr-xss1ecm_s7w" target="_blank" class="btn btn-sm btn-outline-warning">Escuchar</a>
+                  </div>
+                </div>
+              </div>
               <!-- canción 1-->
               <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
                 <div class="release-card">
@@ -128,19 +141,7 @@ include './include/head.php';
                   </div>
                 </div>
               </div>
-              <!-- Canción 2 -->
-              <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="release-card">
-                  <a href="https://www.youtube.com/watch?v=pSGULBMZbLQ" target="_blank" class="d-block">
-                    <img src="images/lanzamiento 1.jpg" alt="Álbum 1" class="img-fluid">
-                  </a>
-                  <div class="p-4">
-                    <h3 class="h5 text-white">No cry</h3>
-                    <p class="text-muted">2025</p>
-                    <a href="https://www.youtube.com/watch?v=pSGULBMZbLQ" target="_blank" class="btn btn-sm btn-outline-warning">Escuchar</a>
-                  </div>
-                </div>
-              </div>
+          
             </div>
             <div class="row mt-5">
               <div class="col-12 text-center" data-aos="fade-up">
@@ -206,22 +207,50 @@ include './include/head.php';
         </div>
         <!-- FIN SECCION DE GALERIA-->
         <!-- SECCION VIDEO -->
-        <div class="section" style="background-color: #000000; padding: 7rem 0;">
+       <div class="section" style="background-color: #000000; padding: 7rem 0;">
           <div class="container">
             <div class="row justify-content-center mb-5">
               <div class="col-md-8 text-center" data-aos="fade-up">
                 <h2 class="section-title mb-4">VIDEO DESTACADO</h2>
               </div>
             </div>
-            <div class="row justify-content-center">
+
+            <div class="row justify-content-center mb-5">
               <div class="col-lg-10" data-aos="fade-up">
                 <div class="video-container">
-                  <iframe width="100%" height="500" src="https://www.youtube.com/embed/hUc5uri44_c?autoplay=1&mute=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                  <video 
+                    src="video/WAINA+20K.MOV"
+                    width="100%"
+                    height="500"
+                    controls
+                    autoplay
+                    muted
+                    playsinline
+                    style="border-radius: 12px;">
+                  </video>
                 </div>
               </div>
             </div>
+
+            <div class="row justify-content-center">
+              <div class="col-lg-10" data-aos="fade-up" data-aos-delay="100">
+                <div class="video-container">
+                  <iframe 
+                    width="100%" 
+                    height="500" 
+                    src="https://www.youtube.com/embed/hUc5uri44_c?autoplay=0&mute=0"
+                    frameborder="0"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                    style="border-radius: 12px;">
+                  </iframe>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
+
         <!-- FIN SECCION VIDEO -->
         <!-- INICIO SECCIÓN DE CONTACTO -->
         <div class="section" style="background: #000; padding: 7rem 0;">

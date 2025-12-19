@@ -81,13 +81,24 @@ include './include/head.php';
                 <p class="text-white lead">Descubre la música más reciente de Angel El Fyah</p>
               </div>
             </div>
-            
             <div class="row">
-              <!-- canción 1-->
+              <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="release-card">
+                  <a href="https://open.spotify.com/track/6Y4m2IUFoez8rROvaMlBt6?si=0DcmrG_XQr-xss1ecm_s7w" target="_blank" class="d-block">
+                    <img src="images/tu_y_yo.jpg" alt="Tu y Yo - Angel El Fyah" class="img-fluid">
+                  </a>
+                  <div class="p-4">
+                    <h3 class="h5 text-white">Tú y Yo</h3>
+                    <p class="text-muted">2025</p>
+                    <a href="https://open.spotify.com/track/6Y4m2IUFoez8rROvaMlBt6?si=0DcmrG_XQr-xss1ecm_s7w" target="_blank" class="btn btn-sm btn-outline-warning">Escuchar</a>
+                  </div>
+                </div>
+              </div>
+
               <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
                 <div class="release-card">
                   <a href="https://www.youtube.com/watch?v=0T3E3LErf4U&list=OLAK5uy_mhYTQyC1Lm81pZoceABE4aP9ZQaRMrlBs" target="_blank" class="d-block">
-                    <img src="images/wayoyo2.jpg" alt="Álbum 3" class="img-fluid">
+                    <img src="images/wayoyo2.jpg" alt="Wayoyo" class="img-fluid">
                   </a>
                   <div class="p-4">
                     <h3 class="h5 text-white">Wayoyo</h3>
@@ -96,11 +107,11 @@ include './include/head.php';
                   </div>
                 </div>
               </div>
-              <!-- canción 2 -->
+
               <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
                 <div class="release-card">
                   <a href="https://www.youtube.com/watch?v=StzVPKPmcY0" target="_blank" class="d-block">
-                    <img src="images/llama.jpg" alt="Álbum 3" class="img-fluid">
+                    <img src="images/llama.jpg" alt="La llama" class="img-fluid">
                   </a>
                   <div class="p-4">
                     <h3 class="h5 text-white">La llama</h3>
@@ -109,11 +120,13 @@ include './include/head.php';
                   </div>
                 </div>
               </div>
-              <!-- canción 3 -->
+            </div>
+
+            <div class="row">
               <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
                 <div class="release-card">
                   <a href="https://www.youtube.com/watch?v=StzVPKPmcY0" target="_blank" class="d-block">
-                    <img src="images/waina.jpg" alt="Álbum 3" class="img-fluid">
+                    <img src="images/waina.jpg" alt="Waina" class="img-fluid">
                   </a>
                   <div class="p-4">
                     <h3 class="h5 text-white">Waina</h3>
@@ -122,13 +135,11 @@ include './include/head.php';
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="row">
-              <!-- Canción 4 -->
+
               <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
                 <div class="release-card">
                   <a href="https://www.youtube.com/watch?v=pSGULBMZbLQ" target="_blank" class="d-block">
-                    <img src="images/lanzamiento 1.jpg" alt="Álbum 1" class="img-fluid">
+                    <img src="images/lanzamiento 1.jpg" alt="No cry" class="img-fluid">
                   </a>
                   <div class="p-4">
                     <h3 class="h5 text-white">No cry</h3>
@@ -137,52 +148,52 @@ include './include/head.php';
                   </div>
                 </div>
               </div>
-              <!-- Canción 5 -->
-                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
-                  <div class="release-card">
-                    <a href="https://www.youtube.com/watch?v=pCTCCL0qLbs" target="_blank" class="d-block">
-                      <img src="images/lanzamiento2.jpg" alt="Álbum 2" class="img-fluid">
-                    </a>
-                    <div class="p-4">
-                      <h3 class="h5 text-white">Mykonos</h3>
-                      <p class="text-muted">2025</p>
-                      <a href="https://www.youtube.com/watch?v=pCTCCL0qLbs" target="_blank" class="btn btn-sm btn-outline-warning">Escuchar</a>
-                    </div>
-                  </div>
-                </div>
-              <!-- canción 6 -->
+
               <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
                 <div class="release-card">
-                  <a href="https://www.youtube.com/watch?v=suzkI_mu5R0" target="_blank" class="d-block">
-                    <img src="images/losviajeros3.jpg" alt="Álbum 3" class="img-fluid">
+                  <a href="https://www.youtube.com/watch?v=pCTCCL0qLbs" target="_blank" class="d-block">
+                    <img src="images/lanzamiento2.jpg" alt="Mykonos" class="img-fluid">
                   </a>
                   <div class="p-4">
-                    <h3 class="h5 text-white">Leo</h3>
-                    <p class="text-muted">2024</p>
-                    <a href="#" class="btn btn-sm btn-outline-warning">Escuchar</a>
+                    <h3 class="h5 text-white">Mykonos</h3>
+                    <p class="text-muted">2025</p>
+                    <a href="https://www.youtube.com/watch?v=pCTCCL0qLbs" target="_blank" class="btn btn-sm btn-outline-warning">Escuchar</a>
                   </div>
                 </div>
               </div>
             </div>
+
             <div class="row">
-              <!-- canción 7-->
+              <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="release-card">
+                  <a href="https://www.youtube.com/watch?v=suzkI_mu5R0" target="_blank" class="d-block">
+                    <img src="images/losviajeros3.jpg" alt="Leo" class="img-fluid">
+                  </a>
+                  <div class="p-4">
+                    <h3 class="h5 text-white">Leo</h3>
+                    <p class="text-muted">2024</p>
+                    <a href="https://www.youtube.com/watch?v=suzkI_mu5R0" target="_blank" class="btn btn-sm btn-outline-warning">Escuchar</a>
+                  </div>
+                </div>
+              </div>
+
               <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
                 <div class="release-card">
                   <a href="https://www.youtube.com/watch?v=Wt2qgVFx6As" target="_blank" class="d-block">
-                    <img src="images/losviajero1.jpg" alt="Álbum 1" class="img-fluid">
+                    <img src="images/losviajero1.jpg" alt="La verdad" class="img-fluid">
                   </a>
                   <div class="p-4">
                     <h3 class="h5 text-white">La verdad</h3>
                     <p class="text-muted">2021</p>
-                    <a href="https://www.youtube.com/watch?v=pSGULBMZbLQ" target="_blank" class="btn btn-sm btn-outline-warning">Escuchar</a>
+                    <a href="https://www.youtube.com/watch?v=Wt2qgVFx6As" target="_blank" class="btn btn-sm btn-outline-warning">Escuchar</a>
                   </div>
                 </div>
               </div>
-              <!-- Canción 8 -->
+
               <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
                 <div class="release-card">
                   <a href="https://www.youtube.com/watch?v=Wt2qgVFx6As" target="_blank" class="d-block">
-                    <img src="images/losviajeros2.jpg" alt="Álbum 2" class="img-fluid">
+                    <img src="images/losviajeros2.jpg" alt="Te deseo" class="img-fluid">
                   </a>
                   <div class="p-4">
                     <h3 class="h5 text-white">Te deseo</h3>
@@ -191,20 +202,23 @@ include './include/head.php';
                   </div>
                 </div>
               </div>
-              <!-- canción 9 -->
+            </div>
+
+            <div class="row">
               <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
                 <div class="release-card">
                   <a href="https://www.youtube.com/watch?v=DJL8iZtb7sM" target="_blank" class="d-block">
-                    <img src="images/querido amigo.jpg" alt="Álbum 3" class="img-fluid">
+                    <img src="images/querido amigo.jpg" alt="Querido amigo" class="img-fluid">
                   </a>
                   <div class="p-4">
                     <h3 class="h5 text-white">Querido amigo</h3>
                     <p class="text-muted">2024</p>
-                    <a href="#" class="btn btn-sm btn-outline-warning">Escuchar</a>
+                    <a href="https://www.youtube.com/watch?v=DJL8iZtb7sM" target="_blank" class="btn btn-sm btn-outline-warning">Escuchar</a>
                   </div>
                 </div>
               </div>
-             </div>
+            </div>
+
             <!-- SECCION DE SPOTIFY -->
             <iframe style="border-radius:12px" 
                 src="https://open.spotify.com/embed/artist/1Ns1QJYhsTi3kKHr2v6Apy?utm_source=generator" 
