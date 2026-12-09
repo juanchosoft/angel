@@ -1,342 +1,87 @@
 <?php
-include './include/head.php';
-?>
+declare(strict_types=1);
 
+function galleryAsset(array $candidates): string {
+    foreach ($candidates as $candidate) {
+        if (is_file(__DIR__ . '/' . $candidate)) return $candidate;
+    }
+    return $candidates[0] ?? '';
+}
+
+$livePhoto = galleryAsset(['images/1B2A7817.jpg','images/1B2A7481.jpg','images/ANGEL EL FYAH-BANNER.jpg']);
+$liveVideo = 'video/videoAngel.mp4';
+$firePhotos = [
+    galleryAsset(['images/angel1.jpg','images/1B2A7672-Mejorado-NR.jpg']),
+    galleryAsset(['images/angel2.jpg','images/1B2A7621.jpg']),
+    galleryAsset(['images/angel3.jpg','images/1B2A7569.JPG']),
+    galleryAsset(['images/angel4.jpg','images/1B2A7675-Mejorado-NR.JPG'])
+];
+$summerVideos = ['video/angel2.mp4','video/angelfyah3.mp4'];
+
+$headPath = __DIR__ . '/include/head.php';
+$menuPath = __DIR__ . '/include/menu.php';
+$whatsappPath = __DIR__ . '/include/whatsapp.php';
+$footerPath = __DIR__ . '/include/footer.php';
+require $headPath;
+
+function renderGalleryFallbackMenu(): void { ?>
+<nav class="g-nav" id="gNav"><div class="container"><div class="g-nav-in">
+<a href="index.php" class="g-brand"><img src="images/8(1).png" alt="Angel El Fyah" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span>ANGEL EL FYAH</span></a>
+<button type="button" class="g-toggle" id="gToggle" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+<div class="g-links" id="gLinks"><a href="index.php">HOME</a><a href="lanzamiento.php">LANZAMIENTOS</a><a href="bio.php">BIOGRAFÍA</a><a class="active" href="fotos.php">GALERÍA</a><a href="produccion.php">PRODUCCIONES</a><a href="gira.php">GIRA</a><a href="contacto.php">CONTACTO</a></div>
+</div></div></nav><?php }
+
+function renderGalleryFallbackWhatsapp(): void { ?>
+<a class="g-wa" href="https://wa.me/?text=Hola%20Angel,%20vi%20tu%20web" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a><?php }
+
+function renderGalleryFallbackFooter(): void { ?>
+<footer class="g-footer"><div class="container"><div class="g-foot-main"><div><strong>ANGEL EL FYAH</strong><p>Visual Archive · Barcelona · Worldwide</p></div><div class="g-foot-links"><a href="https://www.instagram.com/angelelfyah/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://open.spotify.com/artist/1Ns1QJYhsTi3kKHr2v6Apy" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.youtube.com/@AngelElFyah" target="_blank" rel="noopener noreferrer">YouTube</a></div></div><div class="g-credit">Creado con amor ♥ por <a href="https://spidersoftware.co/" target="_blank" rel="noopener noreferrer">SpiderSoftware S.A.S.</a> · Medellín, Colombia</div></div></footer><?php }
+?>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#070707;--soft:#0d0d0d;--text:#f5f1ea;--muted:#918c85;--line:rgba(255,255,255,.10);--acid:#d8ff3e;--fire:#ff5a1f;--ease:cubic-bezier(.2,.78,.2,1)}
+html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg)!important;color:var(--text);font-family:'Manrope',Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}body::before{content:"";position:fixed;inset:0;z-index:999999;pointer-events:none;opacity:.02;background-image:radial-gradient(circle,#fff 0 1px,transparent 1px);background-size:22px 22px}.unslate_co--site-wrap,.unslate_co--site-inner{background:var(--bg)!important}.lines-wrap{display:none!important}a{text-decoration:none!important}::selection{background:var(--acid);color:#050505}
+/* fallback nav */
+.g-nav{position:fixed;top:0;left:0;width:100%;z-index:9990;background:rgba(5,5,5,.72);border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(18px)}.g-nav-in{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}.g-brand{display:flex;align-items:center;color:#fff!important;font-weight:900;letter-spacing:1.4px}.g-brand img{height:58px}.g-brand span{display:none}.g-links{display:flex;gap:24px;align-items:center}.g-links a{position:relative;color:rgba(255,255,255,.84)!important;font-size:11px;font-weight:800;letter-spacing:1.25px}.g-links a::after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:2px;background:linear-gradient(90deg,var(--acid),var(--fire));transition:.3s}.g-links a:hover::after,.g-links a.active::after{width:100%}.g-toggle{display:none}
+/* hero */
+.g-hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;background:#050505}.g-hero-bg{position:absolute;inset:0;background:url('images/ANGEL EL FYAH-BANNER.jpg') center/cover no-repeat;transform:scale(1.05);animation:gZoom 15s ease-out forwards}@keyframes gZoom{to{transform:scale(1.01)}}.g-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.56) 46%,rgba(0,0,0,.20) 80%),linear-gradient(0deg,#070707,rgba(7,7,7,.8) 22%,transparent 64%)}.g-hero::after{content:"";position:absolute;z-index:2;right:-160px;bottom:-200px;width:620px;height:620px;border-radius:50%;background:rgba(255,90,31,.16);filter:blur(120px)}.g-logo{position:absolute;z-index:2;right:5%;top:8%;width:min(43vw,590px);opacity:.065;filter:drop-shadow(0 0 45px rgba(255,90,31,.25));animation:gLogoDrop 1.45s cubic-bezier(.18,.95,.25,1) forwards,gLogoFloat 6s ease-in-out 1.6s infinite}@keyframes gLogoDrop{0%{transform:translateY(-270px) rotate(-10deg) scale(.72);opacity:0}70%{transform:translateY(18px) rotate(1deg) scale(1.02);opacity:.075}100%{transform:translateY(0);opacity:.065}}@keyframes gLogoFloat{50%{transform:translateY(-14px)}}.g-hero-content{position:relative;z-index:4;width:100%;padding:150px 0 68px}.g-kicker{display:flex;align-items:center;gap:12px;margin-bottom:21px;color:var(--acid);font-size:9px;font-weight:900;letter-spacing:3px;text-transform:uppercase}.g-kicker::before{content:"";width:38px;height:1px;background:var(--acid)}.g-title{margin:0;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:clamp(92px,14vw,200px);font-weight:400;line-height:.69;letter-spacing:-3px;text-transform:uppercase}.g-word{display:block;white-space:nowrap}.g-char{display:inline-block;opacity:0;transform:translateY(-190px) rotate(var(--r,-5deg)) scale(.84);filter:blur(11px);animation:gDrop 1.05s var(--ease) forwards;animation-delay:var(--d,0s)}@keyframes gDrop{0%{opacity:0;transform:translateY(-190px) rotate(var(--r,-5deg)) scale(.84);filter:blur(12px)}58%{opacity:1;transform:translateY(20px) rotate(1.8deg) scale(1.045);filter:blur(0)}76%{transform:translateY(-7px) rotate(-.8deg) scale(.99)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1);filter:blur(0)}}.g-word.fire .g-char{color:#fff9ee;text-shadow:0 0 10px rgba(255,171,98,.55),0 0 28px rgba(255,90,31,.42),0 0 58px rgba(255,90,31,.18)}.g-word.outline .g-char{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.75);text-shadow:0 0 26px rgba(255,90,31,.16)}.g-sheet{position:relative;max-width:610px;margin-top:34px;overflow:hidden;padding:19px 22px 19px 27px;border-left:2px solid var(--acid);background:linear-gradient(90deg,rgba(255,255,255,.035),transparent);clip-path:inset(0 100% 0 0);opacity:0;transform:translateY(26px);animation:gSheet 1.05s var(--ease) 1.18s forwards}.g-sheet::after{content:"";position:absolute;top:0;bottom:0;left:-18%;width:18%;background:linear-gradient(90deg,transparent,rgba(216,255,62,.42),transparent);filter:blur(7px);animation:gSweep 1.3s ease 1.35s forwards}@keyframes gSheet{to{opacity:1;transform:translateY(0);clip-path:inset(0)}}@keyframes gSweep{to{left:118%}}.g-sheet p{margin:0;color:rgba(255,255,255,.72);font-size:15px;line-height:1.85}
+/* marquee */
+.g-marquee{position:relative;z-index:6;overflow:hidden;padding:16px 0;background:var(--acid);color:#050505;transform:rotate(-.6deg) scale(1.02)}.g-marquee-track{display:flex;width:max-content;animation:gMarquee 28s linear infinite}.g-marquee-content{display:flex;align-items:center;gap:24px;padding-right:24px;font-family:'Bebas Neue',sans-serif;font-size:24px;white-space:nowrap}.g-dot{width:7px;height:7px;border-radius:50%;background:#050505}@keyframes gMarquee{to{transform:translateX(-50%)}}
+/* sections */
+.g-section{position:relative;overflow:hidden;padding:110px 0;background:#080808}.g-section.alt{background:#0a0a0a}.g-head{display:flex;align-items:flex-end;justify-content:space-between;gap:50px;margin-bottom:48px}.g-index{margin-bottom:12px;color:var(--fire);font-size:9px;font-weight:900;letter-spacing:2px}.g-section-title{margin:0;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:clamp(70px,9vw,135px);font-weight:400;line-height:.78;text-transform:uppercase}.g-section-title .outline{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.42)}.g-copy{max-width:420px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}.g-scroll-char{display:inline-block;opacity:0;transform:translateY(-120px) rotate(var(--sr,-4deg)) scale(.9);filter:blur(8px);transition:opacity .62s ease,transform .85s var(--ease),filter .75s ease;transition-delay:var(--sd,0s)}.g-split.visible .g-scroll-char{opacity:1;transform:translateY(0) rotate(0) scale(1);filter:blur(0)}
+/* cards */
+.g-card{position:relative;overflow:hidden;min-height:520px;border-radius:26px;border:1px solid rgba(255,255,255,.08);background:#111;opacity:0;transform:translateY(80px) scale(.93);clip-path:inset(14% 8% 14% 8% round 26px);transition:opacity .8s ease,transform 1s var(--ease),clip-path 1s var(--ease),box-shadow .4s ease}.g-card.left{transform:translateX(-100px) scale(.93)}.g-card.right{transform:translateX(100px) scale(.93)}.g-card.visible{opacity:1;transform:translate3d(0,0,0) scale(1);clip-path:inset(0 round 26px)}.g-card:hover{box-shadow:0 30px 80px rgba(0,0,0,.35)}.g-card img,.g-card video{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;transition:transform .15s linear,filter .45s ease}.g-card:hover img,.g-card:hover video{filter:saturate(1.12) contrast(1.05)}.g-card::before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.84),transparent 52%)}.g-card::after{content:"";position:absolute;z-index:3;top:0;left:-55%;width:32%;height:100%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-16deg);transition:left .85s ease}.g-card:hover::after{left:130%}.g-label{position:absolute;z-index:4;left:23px;right:23px;bottom:21px}.g-label small{display:block;margin-bottom:6px;color:var(--acid);font-size:7px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.g-label strong{display:block;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:38px;font-weight:400;line-height:.9}.g-play{position:absolute;z-index:5;top:20px;right:20px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--acid);color:#050505;font-size:16px}
+/* grids */
+.g-live-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.g-live-grid .g-card:first-child{min-height:660px}.g-live-grid .g-card:last-child{min-height:560px;margin-top:80px}.g-fire-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}.g-fire-grid .g-card{grid-column:span 6;min-height:550px}.g-fire-grid .g-card:nth-child(1),.g-fire-grid .g-card:nth-child(4){min-height:660px}.g-fire-grid .g-card:nth-child(2){margin-top:75px}.g-fire-grid .g-card:nth-child(4){margin-top:-65px}.g-summer{background:radial-gradient(circle at 15% 80%,rgba(255,90,31,.10),transparent 25%),radial-gradient(circle at 85% 25%,rgba(216,255,62,.04),transparent 24%),#080808}.g-summer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g-summer-grid .g-card{min-height:680px}.g-summer-grid .g-card:nth-child(2){margin-top:80px}
+/* final */
+.g-final{position:relative;overflow:hidden;padding:95px 0;background:var(--fire)}.g-final::before{content:"FYAH";position:absolute;right:-20px;bottom:-110px;font-family:'Bebas Neue',sans-serif;font-size:330px;line-height:1;color:rgba(0,0,0,.07)}.g-final-grid{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:50px}.g-final h2{margin:0;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:clamp(70px,9vw,130px);line-height:.78;font-weight:400;text-transform:uppercase}.g-actions{display:flex;flex-wrap:wrap;gap:10px}.g-btn{min-height:54px;display:inline-flex;align-items:center;justify-content:center;padding:0 24px;border-radius:100px;font-size:9px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;transition:.3s}.g-btn.dark{color:#fff!important;background:#050505}.g-btn.light{color:#050505!important;background:#fff}.g-btn:hover{transform:translateY(-4px)}
+/* fallback wa/footer */
+.g-wa{position:fixed;right:20px;bottom:20px;z-index:9990;width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#25d366;color:#fff!important;font-weight:900}.g-footer{padding:65px 0 25px;background:#050505;border-top:1px solid var(--line)}.g-foot-main{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}.g-foot-main strong{color:#fff;font-family:'Bebas Neue',sans-serif;font-size:55px;font-weight:400}.g-foot-main p{margin:3px 0 0;color:var(--muted)}.g-foot-links{display:flex;gap:16px;flex-wrap:wrap}.g-foot-links a{color:#fff!important;font-size:10px;font-weight:800;text-transform:uppercase}.g-credit{margin-top:25px;padding-top:18px;border-top:1px solid var(--line);color:#77736d;font-size:10px}.g-credit a{color:#fff!important}
+@media(max-width:991.98px){.g-live-grid,.g-summer-grid{grid-template-columns:1fr 1fr}.g-live-grid .g-card:last-child,.g-summer-grid .g-card:nth-child(2),.g-fire-grid .g-card:nth-child(2),.g-fire-grid .g-card:nth-child(4){margin-top:0}.g-toggle{width:46px;height:46px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:rgba(255,255,255,.04)}.g-toggle i{width:20px;height:2px;display:block;background:#fff}.g-links{position:fixed;top:82px;left:16px;right:16px;padding:22px;align-items:flex-start;flex-direction:column;background:rgba(6,6,6,.97);border:1px solid rgba(255,255,255,.10);border-radius:20px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:.3s}.g-links.open{opacity:1;visibility:visible;transform:translateY(0)}}
+@media(max-width:767.98px){.container{padding-left:20px!important;padding-right:20px!important}.g-hero{min-height:86svh}.g-hero-bg{background-position:center top}.g-hero-content{padding:125px 0 50px}.g-title{font-size:clamp(76px,24vw,112px);line-height:.72;letter-spacing:-1px}.g-logo{width:235px;top:90px;right:-50px}.g-sheet{padding:16px 16px 16px 20px}.g-sheet p{font-size:13px}.g-section{padding:75px 0}.g-head{display:block}.g-copy{margin-top:22px}.g-section-title{font-size:clamp(60px,20vw,88px)}.g-live-grid,.g-summer-grid,.g-fire-grid{display:grid;grid-template-columns:1fr}.g-fire-grid .g-card,.g-live-grid .g-card,.g-summer-grid .g-card{grid-column:auto;min-height:440px!important;margin-top:0!important;transform:translateY(60px) scale(.94)}.g-card.visible{transform:translateY(0) scale(1)}.g-final{padding:70px 0}.g-final-grid{display:block}.g-actions{margin-top:28px;display:grid}.g-btn{width:100%}.g-foot-main{display:block}.g-foot-links{margin-top:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.g-card,.g-scroll-char,.g-char{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}}
+</style>
 <body data-spy="scroll" data-target=".site-nav-target" data-offset="200">
-
-  <nav class="unslate_co--site-mobile-menu">
-    <div class="close-wrap d-flex">
-      <a href="#" class="d-flex ml-auto js-menu-toggle">
-        <span class="close-label">Close</span>
-        <div class="close-times">
-          <span class="bar1"></span>
-          <span class="bar2"></span>
-        </div>
-      </a>
-    </div>
-    <div class="site-mobile-inner"></div>
-  </nav>
-
-  <div class="unslate_co--site-wrap">
-    <div class="unslate_co--site-inner">
-      <nav class="unslate_co--site-nav site-nav-target">
-        <div class="container">
-          <div class="row align-items-center justify-content-between text-left">
-            <div class="col-md-5 text-right">
-              <ul class="site-nav-ul js-clone-nav text-left d-none d-lg-inline-block">
-                <li class="has-children">
-                  <a href="index.php" class="nav-link">HOME</a>
-                </li>
-                <li><a href="lanzamiento.php" class="nav-link">LANZAMIENTOS</a></li>
-                <li><a href="bio.php" class="nav-link">BIOGRAFIA</a></li>
-              </ul>
-            </div>
-            <div class="site-logo pos-absolute">
-              <a href="index.php" class="unslate_co--site-logo">
-                <img src="images/8(1).png" alt="Logo Angel Fyah" style="height: 100px;">
-              </a>
-            </div>
-            <div class="col-md-5 text-right text-lg-left">
-              <ul class="site-nav-ul js-clone-nav text-left d-none d-lg-inline-block">
-                <li><a href="fotos.php" class="nav-link">GALERIA</a></li>
-                <li><a href="produccion.php" class="nav-link">PRODUCCIONES</a></li>
-                <li><a href="contacto.php" class="nav-link">CONTACTO</a></li>
-              </ul>
-              <ul class="site-nav-ul-none-onepage text-right d-inline-block d-lg-none">
-                <li><a href="#" class="js-menu-toggle">Menu</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </nav>
-      <div class="section" style="background-color: #000000; padding: 7rem 0;">
-      <div class="container">
-        <div class="portfolio-single-wrap unslate_co--section" id="portfolio-single-section">
-          <div class="portfolio-single-inner">
-
-            <div class="row justify-content-between align-items-stretch">
-
-        <!-- Gallery Section -->
-          <div class="container">
-              <div class="row justify-content-center mb-5">
-                <div class="col-md-8 text-center" data-aos="fade-up">
-                  <h2 class="section-title mb-4">GALERÍA</h2>
-                  <p class="text-white lead">Momentos en el escenario y detrás de cámaras</p>
-                </div>
-              </div>
-
-              <div class="row gutter-1 gallery mt-5">
-                <!-- Imagen 1 -->
-                <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
-                  <a href="images/angel1.jpg" class="gallery-item" data-fancybox="gallery">
-                    <img src="images/angel1.jpg" alt="Show 1" class="img-fluid">
-                    <div class="gallery-item-overlay">
-                    </div>
-                  </a>
-                </div>
-              
-                <!-- Imagen 2 -->
-                <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-                  <a href="images/angel2.jpg" class="gallery-item" data-fancybox="gallery">
-                    <img src="images/angel2.jpg" alt="Show 2" class="img-fluid">
-                    <div class="gallery-item-overlay">
-                    </div>
-                  </a>
-                </div>
-              
-                <!-- Imagen 3 -->
-                <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-                  <a href="images/angel3.jpg" class="gallery-item" data-fancybox="gallery">
-                    <img src="images/angel3.jpg" alt="Show 3" class="img-fluid">
-                    <div class="gallery-item-overlay">
-                    </div>
-                  </a>
-                </div>
-              
-                <!-- Imagen 4 -->
-                <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-                  <a href="images/angel4.jpg" class="gallery-item" data-fancybox="gallery">
-                    <img src="images/angel4.jpg" alt="Show 4" class="img-fluid">
-                    <div class="gallery-item-overlay">
-                    </div>
-                  </a>
-                </div>
-              </div>
-      
-              <div class="row gutter-1 gallery mt-5">
-                 <!-- Imagen 1 -->
-                <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-                  <a href="images/angel5.jpg" class="gallery-item" data-fancybox="gallery">
-                    <img src="images/angel5.jpg" alt="Show 5" class="img-fluid">
-                    <div class="gallery-item-overlay"></div>
-                  </a>
-                </div>
-                <!-- Imagen 2 -->
-                <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
-                  <a href="images/1B2A7672-Mejorado-NR.jpg" class="gallery-item" data-fancybox="gallery">
-                    <img src="images/1B2A7672-Mejorado-NR.jpg" alt="Show 1" class="img-fluid">
-                    <div class="gallery-item-overlay">
-                    </div>
-                  </a>
-                </div>
-              
-                <!-- Imagen 3 -->
-                <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-                  <a href="images/1B2A7621.jpg" class="gallery-item" data-fancybox="gallery">
-                    <img src="images/1B2A7621.jpg" alt="Show 2" class="img-fluid">
-                    <div class="gallery-item-overlay">
-                    </div>
-                  </a>
-                </div>
-              
-              <!-- Imagen 4 -->
-                <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-                  <a href="images/1B2A7569.JPG" class="gallery-item" data-fancybox="gallery">
-                    <img src="images/1B2A7569.JPG" alt="Show 3" class="img-fluid">
-                    <div class="gallery-item-overlay">
-                    </div>
-                  </a>
-                </div>
-            </div>
-
-          <div class="row gutter-1 gallery mt-5">
-            <!-- Imagen 5 -->
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-              <a href="images/1B2A7675-Mejorado-NR.JPG" class="gallery-item" data-fancybox="gallery">
-                <img src="images/1B2A7675-Mejorado-NR.JPG" alt="Show 4" class="img-fluid">
-                <div class="gallery-item-overlay">
-                </div>
-              </a>
-            </div>
-            <!-- Imagen 6 -->
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
-              <a href="images/1B2A7644.jpg" class="gallery-item" data-fancybox="gallery">
-                <img src="images/1B2A7644.jpg" alt="Show 1" class="img-fluid">
-                <div class="gallery-item-overlay">
-                </div>
-              </a>
-            </div>
-            
-            <!-- Imagen 7 -->
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-              <a href="images/1B2A7842.jpg" class="gallery-item" data-fancybox="gallery">
-                <img src="images/1B2A7842.jpg" alt="Show 2" class="img-fluid">
-                <div class="gallery-item-overlay">
-                </div>
-              </a>
-            </div>
-            
-            <!-- Imagen 9 -->
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-              <a href="images/1B2A7553.JPG" class="gallery-item" data-fancybox="gallery">
-                <img src="images/1B2A7553.JPG" alt="Show 3" class="img-fluid">
-                <div class="gallery-item-overlay">
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <div class="row gutter-1 gallery mt-5">
-            <!-- Imagen 10 -->
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-              <a href="images/1B2A7760.JPG" class="gallery-item" data-fancybox="gallery">
-                <img src="images/1B2A7760.JPG" alt="Show 4" class="img-fluid">
-                <div class="gallery-item-overlay">
-                </div>
-              </a>
-            </div>
-            <!-- Imagen 11 -->
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
-              <a href="images/1B2A7817.jpg" class="gallery-item" data-fancybox="gallery">
-                <img src="images/1B2A7817.jpg" alt="Show 1" class="img-fluid">
-                <div class="gallery-item-overlay">
-                </div>
-              </a>
-            </div>
-            
-            <!-- Imagen 12 -->
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-              <a href="images/1B2A7884(2).jpg" class="gallery-item" data-fancybox="gallery">
-                <img src="images/1B2A7884(2).jpg" alt="Show 2" class="img-fluid">
-                <div class="gallery-item-overlay">
-                </div>
-              </a>
-            </div>
-            
-            <!-- Imagen 13 -->
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-              <a href="images/1B2A7481.jpg" class="gallery-item" data-fancybox="gallery">
-                <img src="images/1B2A7481.jpg" alt="Show 3" class="img-fluid">
-                <div class="gallery-item-overlay">
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <div class="row gutter-1 gallery mt-5 justify-content-center">
-            <!-- Imagen 14 -->
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-              <a href="images/1B2A7711(1).jpg" class="gallery-item" data-fancybox="gallery">
-                <img src="images/1B2A7711(1).jpg" alt="Show 4" class="img-fluid">
-                <div class="gallery-item-overlay"></div>
-              </a>
-            </div>
-          </div>
-          
-          <div class="row gutter-1 gallery mt-5">
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200"> 
-              <div class="gallery-item video-item">
-                <video class="img-fluid" autoplay loop muted playsinline controls>
-                    <source src="video/videoAngel.mp4" type="video/mp4">
-                    Tu navegador no soporta el elemento de video.
-                </video>
-              </div>
-            </div>
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200"> 
-              <div class="gallery-item video-item">
-                <video class="img-fluid" autoplay loop muted playsinline controls>
-                    <source src="video/angel2.mp4" type="video/mp4">
-                    Tu navegador no soporta el elemento de video.
-                </video>
-              </div>
-            </div>
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200"> 
-              <div class="gallery-item video-item">
-                <video class="img-fluid" autoplay loop muted playsinline controls>
-                    <source src="video/angelfyah3.mp4" type="video/mp4">
-                    Tu navegador no soporta el elemento de video.
-                </video>
-              </div>
-            </div>
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200"> 
-              <div class="gallery-item video-item">
-                <video class="img-fluid" autoplay loop muted playsinline controls>
-                    <source src="video/angelfyah4.mp4" type="video/mp4">
-                    Tu navegador no soporta el elemento de video.
-                </video>
-              </div>
-            </div>
-          </div>
-          <div class="row gutter-1 gallery mt-5">
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200"> 
-              <div class="gallery-item video-item">
-                <video class="img-fluid" autoplay loop muted playsinline controls>
-                    <source src="video/angelfyah9.mp4" type="video/mp4">
-                    Tu navegador no soporta el elemento de video.
-                </video>
-              </div>
-            </div>
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200"> 
-              <div class="gallery-item video-item">
-                <video class="img-fluid" autoplay loop muted playsinline controls>
-                    <source src="video/angelfyah11.mp4" type="video/mp4">
-                    Tu navegador no soporta el elemento de video.
-                </video>
-              </div>
-            </div>
-            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200"> 
-              <div class="gallery-item video-item">
-                <video class="img-fluid" autoplay loop muted playsinline controls>
-                    <source src="video/WAINA.mp4" type="video/mp4">
-                    Tu navegador no soporta el elemento de video.
-                </video>
-              </div>
-            </div>
-          </div>
-      </div>
-    </div>
-    <?php
-include './include/whatsapp.php';
-?>
-<?php
-include './include/footer.php';
-?>
-
-  </div>
-
-  <!-- Loader -->
-  <div id="unslate_co--overlayer"></div>
-  <div class="site-loader-wrap">
-    <div class="site-loader"></div>
-  </div>
-
-  <script src="js/scripts-dist.js"></script>
-  <script src="js/main.js"></script>
-
-
-</body>
-</html>
-
+<div class="unslate_co--site-wrap"><div class="unslate_co--site-inner">
+<?php if (is_file($menuPath)) { include $menuPath; } else { renderGalleryFallbackMenu(); } ?>
+<section class="g-hero"><div class="g-hero-bg"></div><img src="images/8(1).png" class="g-logo" alt="" aria-hidden="true"><div class="g-hero-content"><div class="container"><div class="g-kicker">Visual Archive · 08 Selected Pieces</div><h1 class="g-title" aria-label="Visual Archive"><span class="g-word fire"><span class="g-char" style="--d:.02s;--r:-7deg">V</span><span class="g-char" style="--d:.08s;--r:5deg">I</span><span class="g-char" style="--d:.14s;--r:-4deg">S</span><span class="g-char" style="--d:.20s;--r:4deg">U</span><span class="g-char" style="--d:.26s;--r:-3deg">A</span><span class="g-char" style="--d:.32s;--r:4deg">L</span></span><span class="g-word outline"><span class="g-char" style="--d:.46s;--r:-6deg">A</span><span class="g-char" style="--d:.52s;--r:4deg">R</span><span class="g-char" style="--d:.58s;--r:-3deg">C</span><span class="g-char" style="--d:.64s;--r:5deg">H</span><span class="g-char" style="--d:.70s;--r:-4deg">I</span><span class="g-char" style="--d:.76s;--r:4deg">V</span><span class="g-char" style="--d:.82s;--r:-3deg">E</span></span></h1><div class="g-sheet"><p>Escenario, fuego y Barcelona. Ocho piezas visuales seleccionadas para contar tres lados del universo de Angel El Fyah.</p></div></div></div></section>
+<div class="g-marquee"><div class="g-marquee-track"><?php for($i=0;$i<2;$i++): ?><div class="g-marquee-content">LIVE SHOW 🔥<span class="g-dot"></span>FYAH SESSION<span class="g-dot"></span>SUMMER VIBES<span class="g-dot"></span>BARCELONA<span class="g-dot"></span>STAGE ENERGY<span class="g-dot"></span>ANGEL EL FYAH<span class="g-dot"></span></div><?php endfor; ?></div></div>
+<section class="g-section" id="live-show"><div class="container"><div class="g-head"><div><div class="g-index">01 / LIVE ARCHIVE</div><h2 class="g-section-title g-split" data-g-title>LIVE<br><span class="outline">SHOW 🔥</span></h2></div><p class="g-copy">La energía del escenario en primer plano: público, luces, voz y la conexión directa que define el show de Angel El Fyah.</p></div><div class="g-live-grid"><a href="<?= htmlspecialchars($livePhoto,ENT_QUOTES,'UTF-8'); ?>" class="g-card left" data-fancybox="live-show"><img src="<?= htmlspecialchars($livePhoto,ENT_QUOTES,'UTF-8'); ?>" alt="Angel El Fyah - Live Show" class="g-parallax" loading="lazy"><div class="g-label"><small>01 / Live Show</small><strong>STAGE ENERGY</strong></div></a><div class="g-card right"><video class="g-parallax js-g-video" muted loop playsinline preload="metadata"><source src="<?= htmlspecialchars($liveVideo,ENT_QUOTES,'UTF-8'); ?>" type="video/mp4"></video><div class="g-play">▶</div><div class="g-label"><small>02 / Live Reel</small><strong>ON STAGE</strong></div></div></div></div></section>
+<section class="g-section alt" id="fyah-session"><div class="container"><div class="g-head"><div><div class="g-index">02 / FIRE SESSION</div><h2 class="g-section-title g-split" data-g-title>FYAH<br><span class="outline">SESSION</span></h2></div><p class="g-copy">Cuatro imágenes. Un solo elemento: fuego. Una sesión visual construida alrededor del símbolo FYAH.</p></div><div class="g-fire-grid"><?php $labels=['FIRE FRONT','OVER THE FYAH','OPEN ARMS','FYAH SMILE']; foreach($firePhotos as $i=>$photo): ?><a href="<?= htmlspecialchars($photo,ENT_QUOTES,'UTF-8'); ?>" class="g-card <?= $i%2===0?'left':'right'; ?>" data-fancybox="fyah-session"><img src="<?= htmlspecialchars($photo,ENT_QUOTES,'UTF-8'); ?>" alt="Angel El Fyah - FYAH Session <?= $i+1; ?>" class="g-parallax" loading="lazy"><div class="g-label"><small><?= str_pad((string)($i+3),2,'0',STR_PAD_LEFT); ?> / Fyah Session</small><strong><?= htmlspecialchars($labels[$i],ENT_QUOTES,'UTF-8'); ?></strong></div></a><?php endforeach; ?></div></div></section>
+<section class="g-section g-summer" id="summer-vibes"><div class="container"><div class="g-head"><div><div class="g-index">03 / BARCELONA</div><h2 class="g-section-title g-split" data-g-title>SUMMER<br><span class="outline">VIBES</span></h2></div><p class="g-copy">Barcelona, mar y movimiento. Dos piezas de verano que muestran un lado más libre y cotidiano del artista.</p></div><div class="g-summer-grid"><?php foreach($summerVideos as $i=>$video): ?><div class="g-card <?= $i===0?'left':'right'; ?>"><video class="g-parallax js-g-video" muted loop playsinline preload="metadata"><source src="<?= htmlspecialchars($video,ENT_QUOTES,'UTF-8'); ?>" type="video/mp4"></video><div class="g-play">▶</div><div class="g-label"><small><?= str_pad((string)($i+7),2,'0',STR_PAD_LEFT); ?> / Barcelona</small><strong><?= $i===0?'SEA SIDE':'SUMMER MOTION'; ?></strong></div></div><?php endforeach; ?></div></div></section>
+<section class="g-final"><div class="container"><div class="g-final-grid"><h2 class="g-split" data-g-title>SEE THE FYAH.<br>FEEL THE SHOW.</h2><div class="g-actions"><a href="gira.php" class="g-btn dark">SHOWS / BOOKING →</a><a href="lanzamiento.php" class="g-btn light">ESCUCHAR MÚSICA →</a></div></div></div></section>
+<?php if (is_file($whatsappPath)) { include $whatsappPath; } else { renderGalleryFallbackWhatsapp(); } ?>
+<?php if (is_file($footerPath)) { include $footerPath; } else { renderGalleryFallbackFooter(); } ?>
+</div></div>
+<div id="unslate_co--overlayer"></div><div class="site-loader-wrap"><div class="site-loader"></div></div>
+<script src="js/scripts-dist.js"></script><script src="js/main.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-   const footer = document.querySelector('.unslate_co--footer');
-   
-   // Crear elementos del atardecer
-   const sunset = document.createElement('div');
-   sunset.className = 'sunset';
-   footer.appendChild(sunset);
-   
-   const sun = document.createElement('div');
-   sun.className = 'sun';
-   sunset.appendChild(sun);
-   
-   const palm = document.createElement('div');
-   palm.className = 'palm-shadow';
-   sunset.appendChild(palm);
-   
-   const wave = document.createElement('div');
-   wave.className = 'wave';
-   footer.appendChild(wave);
-   
-   // Efecto hover
-   footer.addEventListener('mouseenter', function() {
-     sunset.style.height = '180px';
-     sunset.style.opacity = '0.9';
-   });
-   
-   footer.addEventListener('mouseleave', function() {
-     sunset.style.height = '150px';
-     sunset.style.opacity = '0.7';
-   });
- });
+document.addEventListener('DOMContentLoaded',function(){
+const t=document.getElementById('gToggle'),m=document.getElementById('gLinks');if(t&&m){t.addEventListener('click',()=>{const o=m.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.classList.remove('open')))}
+const titles=document.querySelectorAll('[data-g-title]');function splitNode(node,idx){const f=document.createDocumentFragment();Array.from(node.textContent||'').forEach(c=>{if(/\s/.test(c)){f.appendChild(document.createTextNode(c));return}const s=document.createElement('span');s.className='g-scroll-char';s.textContent=c;s.style.setProperty('--sd',(idx.v*.035)+'s');s.style.setProperty('--sr',(idx.v%2===0?-4:4)+'deg');idx.v++;f.appendChild(s)});node.replaceWith(f)}function splitEl(el){const idx={v:0};Array.from(el.childNodes).forEach(n=>{if(n.nodeType===Node.TEXT_NODE)splitNode(n,idx);else if(n.nodeType===Node.ELEMENT_NODE&&n.tagName!=='BR')Array.from(n.childNodes).forEach(c=>{if(c.nodeType===Node.TEXT_NODE)splitNode(c,idx)})})}titles.forEach(splitEl);
+const cards=document.querySelectorAll('.g-card');const co=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.13,rootMargin:'0px 0px -25px 0px'});cards.forEach((c,i)=>{c.style.transitionDelay=((i%4)*.08)+'s';co.observe(c)});const to=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.22});titles.forEach(x=>to.observe(x));
+const vids=document.querySelectorAll('.js-g-video');const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=e.target.play();if(p&&p.catch)p.catch(()=>{})}else e.target.pause()}),{threshold:.35});vids.forEach(v=>vo.observe(v));
+const media=document.querySelectorAll('.g-parallax');function parallax(){if(innerWidth<768)return;media.forEach(x=>{const r=x.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const d=(r.top+r.height/2)-(innerHeight/2);x.style.transform='translate3d(0,'+(d*-.032)+'px,0) scale(1.035)'})}parallax();addEventListener('scroll',parallax,{passive:true});
+});
 </script>
+</body></html>

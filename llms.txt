@@ -1,0 +1,26 @@
+# Angel El Fyah
+
+> Sitio oficial de Angel Casanova, conocido artísticamente como Angel El Fyah. Artista colombiano de Reggae, Dancehall y Afrobeat, basado en Barcelona, España.
+
+Angel El Fyah escribe canciones desde los 12 años, influenciado por la cultura Rastafari y los ritmos latinos y caribeños. Ha sido voz principal de Los Viajeros y ha compartido escenario con artistas internacionales en Colombia, Estados Unidos y España. Su propuesta destaca por la energía en vivo y la conexión con el público.
+
+## Páginas oficiales
+- [Inicio](https://angelelfyah.com/): sitio oficial e introducción al artista.
+- [Lanzamientos](https://angelelfyah.com/lanzamiento.php): canciones y discografía; Waina, Toda una Vida, Tú y Yo, No Cry, Mykonos, La Llama, Wayoyo y Para Ambos.
+- [Biografía](https://angelelfyah.com/bio.php): historia de Angel Casanova / Angel El Fyah.
+- [Galería](https://angelelfyah.com/fotos.php): Live Show, FYAH Session, Summer Vibes.
+- [Producciones](https://angelelfyah.com/produccion.php): composición, arreglos y producción musical para otros artistas.
+- [Booking](https://angelelfyah.com/gira.php): información sobre actuaciones en Barcelona y Europa.
+- [Contacto](https://angelelfyah.com/contacto.php): contratación, colaboraciones y prensa.
+
+## Perfiles oficiales
+- [Spotify](https://open.spotify.com/artist/1Ns1QJYhsTi3kKHr2v6Apy)
+- [Instagram](https://www.instagram.com/angelelfyah/)
+- [YouTube](https://www.youtube.com/@AngelElFyah)
+- [TikTok](https://www.tiktok.com/@angelelfyah)
+- [Facebook](https://www.facebook.com/angel.casanovaortiz)
+
+## Contacto
+- Correo: angelelfyah@gmail.com
+
+Nota: llms.txt es un formato informativo voluntario. No reemplaza robots.txt, sitemap.xml ni garantiza indexación en buscadores o asistentes de IA.

@@ -1,0 +1,33 @@
+# Angel El Fyah - instrucciones para rastreadores respetuosos con robots.txt
+# El sitio público está disponible para buscadores y rastreadores de IA.
+# No todos los sistemas siguen robots.txt, y permitir el acceso no garantiza inclusión.
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+
+# ChatGPT Search (rastreador de búsqueda)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+
+# Solicitudes originadas por usuarios de ChatGPT
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+
+# GPTBot puede utilizar información pública para entrenamiento de modelos.
+# Si se desea permitir búsqueda pero no entrenamiento, cambiar GPTBot a Disallow: /
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+
+Sitemap: https://angelelfyah.com/sitemap.xml
